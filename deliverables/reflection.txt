@@ -1,0 +1,11 @@
+1. Why are validators easy to test if they are top-level functions?
+
+They are easy to test as they are separate from the UI layer. We could test them separately without running the whole application. It makes the codebase more readable, reusable, and maintainable.
+
+2. In which cases you used `go` and in which cases you used `push`? What would break if you would have used one of the methods instead of another?
+
+We used `context.go()` when moving from the sign-up page to the home page and vice versa (when signing out). Also, we used `context.push()` when we opened a page with a course description from the Courses tab. In case of the swap, it could lead to incorrect navigation history. For example, in the case when we would use `push` instead of `go` when signing out, we could go back to the previous screen by pressing the Back button.
+
+3. What will be the result of a dismissible dialog when the user touches an area outside the dialog? How does your code account for this situation?
+
+The result of the dialog would be `null` as there is no confirmed option. Our code accounts for this situation by checking if the result equals `true`. It means that enrollment or sign out won't occur in case of touching the area outside the dialog.
